@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Pricewatch zonder refurbished",
+  "version": "1.0.0",
+  "description": "Verbergt producten die alleen refurbished te koop zijn uit de Tweakers Pricewatch.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://tweakers.net/*", "https://*.tweakers.net/*"],
+      "js": ["src/content.js"],
+      "css": ["src/filter.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Pricewatch zonder refurbished",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

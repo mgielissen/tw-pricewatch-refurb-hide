@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pricewatch zonder refurbished</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1 class="title">Pricewatch zonder refurbished</h1>
+
+    <ul class="options">
+      <li class="option">
+        <label class="option__label" for="enabled">
+          <span class="option__name">Refurbished producten verbergen</span>
+          <span class="option__hint">In de vergelijk- en zoeklijsten.</span>
+        </label>
+        <input class="switch" type="checkbox" id="enabled" />
+      </li>
+
+      <li class="option" id="pdp-row">
+        <label class="option__label" for="hidePdp">
+          <span class="option__name">Ook op productpagina's</span>
+          <span class="option__hint"
+            >Verbergt het "Refurbished (n)"-balkje boven de winkellijst.</span
+          >
+        </label>
+        <input class="switch" type="checkbox" id="hidePdp" />
+      </li>
+    </ul>
+
+    <p class="note">
+      Tweakers toont zelf al de laagste nieuwe prijs als die bestaat. Deze
+      extensie verbergt alleen uitvoeringen die uitsluitend refurbished te koop
+      zijn — je verliest dus geen product dat nieuw verkrijgbaar is.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

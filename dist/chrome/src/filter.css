@@ -1,0 +1,77 @@
+/*
+ * Verbergt producten die uitsluitend refurbished te koop zijn.
+ *
+ * Waarom dit met CSS kan (en niet met JS hoeft):
+ * Tweakers toont in lijsten altijd de laagste NIEUWE prijs als die bestaat. De
+ * refurbished-marker verschijnt alleen als een uitvoering nul nieuwe aanbiedingen
+ * heeft. Zo'n rij verbergen is dus verliesloos.
+ *
+ * De regel hangt aan de AFWEZIGHEID van data-twk-refurb="off", niet aan de
+ * aanwezigheid van een attribuut. Daardoor geldt hij al tijdens het parsen van de
+ * pagina (geen zichtbaar opflikkeren) en blijft hij gelden wanneer Tweakers de
+ * lijst client-side vervangt na een filter- of sorteeractie.
+ */
+
+/* Vergelijk-lijsten: /<categorie>/vergelijken/ */
+html:not([data-twk-refurb="off"]) ul.item-listing > li:has(.product-price.refurbished),
+/* Tabel-lijsten: /pricewatch/zoeken/, /<categorie>/, /pricewatch/ */
+html:not([data-twk-refurb="off"]) table.listing tr:has(td.price-score.refurbished) {
+  display: none !important;
+}
+
+/*
+ * Productpagina: het ingeklapte "Refurbished (n)"-balkje boven de winkellijst.
+ * De :not(.refurbished-only) is essentieel — bij een product zonder enkele nieuwe
+ * aanbieding zou de prijslijst anders helemaal leeg zijn.
+ */
+html:not([data-twk-refurb="off"]):not([data-twk-refurb-pdp="off"])
+  div.price-list:not(.refurbished-only) details.refurbished-listing {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- melding -- */
+
+/*
+ * Halftransparante kleuren, zodat de melding meebeweegt met zowel het lichte als
+ * het donkere thema van Tweakers zonder die thema's te hoeven detecteren.
+ */
+.twk-refurb-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  border-radius: 6px;
+  background: rgba(128, 128, 128, 0.1);
+  font-size: 13px;
+  line-height: 1.4;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.twk-refurb-notice__mark {
+  flex: none;
+  font-size: 14px;
+}
+
+.twk-refurb-notice__text {
+  flex: 1 1 auto;
+}
+
+.twk-refurb-notice__toggle {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.twk-refurb-notice__toggle:hover,
+.twk-refurb-notice__toggle:focus-visible {
+  opacity: 1;
+}
