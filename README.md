@@ -1,4 +1,4 @@
-# Pricewatch zonder refurbished
+# Tweakers Pricewatch zonder refurbished
 
 Browserextensie voor Chrome en Firefox die refurbished producten uit de Tweakers
 Pricewatch weglaat, zodat sorteren op prijs weer bruikbaar is.
